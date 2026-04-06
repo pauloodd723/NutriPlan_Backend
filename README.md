@@ -153,7 +153,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000
 
 ## 🔗 Repositorio del Frontend
 
-➡️ [nutriplan-frontend](#) — React + Vite
+➡️ [https://github.com/pauloodd723/NutriPlan_Frontend.git](#) — React + Vite
 
 ---
 
