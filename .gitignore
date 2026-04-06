@@ -1,0 +1,62 @@
+# ============================================================
+# NUTRIPLAN BACKEND — .gitignore
+# ============================================================
+
+# ── Entorno virtual ──────────────────────────────────────────
+venv/
+env/
+.env/
+.venv/
+ENV/
+
+# ── Variables de entorno (¡NUNCA subir!) ────────────────────
+.env
+*.env
+!.env.example
+
+# ── Python cache ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.pyc
+
+# ── Distribución / build ─────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+
+# ── Testing ──────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+
+# ── IDEs ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Sistema operativo ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── PDFs generados temporalmente ─────────────────────────────
+*.pdf
+
+# ── Backups de base de datos ─────────────────────────────────
+*.sql.bak
+*_backup_*.sql
