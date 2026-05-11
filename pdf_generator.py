@@ -225,7 +225,50 @@ def generar_pdf_plan(
         ("GRID",          (0, 0), (-1, -1), 0.5, HexColor("#e2e8f0")),
     ]))
     story.append(macro_t)
-    story.append(Spacer(1, 12))
+    story.append(Spacer(1, 14))
+
+    # ── MODELO DEL PLATO ───────────────────────────────────
+    import os
+    plato_path = os.path.join(os.path.dirname(__file__), "plato_saludable.png")
+    if not os.path.exists(plato_path):
+        # Buscar en directorio raíz del proyecto
+        plato_path = os.path.join(os.getcwd(), "plato_saludable.png")
+
+    if os.path.exists(plato_path):
+        story.append(_banner("🍽️  CÓMO ARMAR SU PLATO EN CADA COMIDA", VERDE, ES))
+        story.append(Spacer(1, 6))
+        # Imagen del plato centrada
+        plato_img = Image(plato_path, width=7*cm, height=7*cm, hAlign="CENTER")
+        story.append(plato_img)
+        # Leyenda debajo de la imagen
+        leyenda_data = [
+            [Paragraph("🟢  Mitad del plato", ParagraphStyle("ley", fontName="Helvetica-Bold", fontSize=8.5, textColor=HexColor("#085041"))),
+             Paragraph("Verduras y ensaladas de cualquier tipo y color", ParagraphStyle("ley2", fontName="Helvetica", fontSize=8.5, textColor=GRIS_OSC))],
+            [Paragraph("🔵  Un cuarto del plato", ParagraphStyle("ley", fontName="Helvetica-Bold", fontSize=8.5, textColor=HexColor("#042C53"))),
+             Paragraph("Carne, pollo, pescado, huevo, frijoles o lentejas", ParagraphStyle("ley2", fontName="Helvetica", fontSize=8.5, textColor=GRIS_OSC))],
+            [Paragraph("🟡  Un cuarto del plato", ParagraphStyle("ley", fontName="Helvetica-Bold", fontSize=8.5, textColor=HexColor("#412402"))),
+             Paragraph("Arroz, papa, yuca, plátano, arepa u otro acompañamiento", ParagraphStyle("ley2", fontName="Helvetica", fontSize=8.5, textColor=GRIS_OSC))],
+            [Paragraph("💧  Bebida", ParagraphStyle("ley", fontName="Helvetica-Bold", fontSize=8.5, textColor=AZUL)),
+             Paragraph("Agua, aromática o jugo de fruta natural sin azúcar", ParagraphStyle("ley2", fontName="Helvetica", fontSize=8.5, textColor=GRIS_OSC))],
+        ]
+        leyenda_t = Table(leyenda_data, colWidths=[4.5*cm, 12*cm])
+        leyenda_t.setStyle(TableStyle([
+            ("BACKGROUND",    (0, 0), (-1, -1), GRIS_CLAR),
+            ("TOPPADDING",    (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+            ("LEFTPADDING",   (0, 0), (-1, -1), 8),
+            ("RIGHTPADDING",  (0, 0), (-1, -1), 8),
+            ("GRID",          (0, 0), (-1, -1), 0.3, HexColor("#e2e8f0")),
+            ("VALIGN",        (0, 0), (-1, -1), "MIDDLE"),
+            ("ROWBACKGROUNDS",(0, 0), (-1, -1), [white, GRIS_CLAR]),
+        ]))
+        story.append(leyenda_t)
+        story.append(Paragraph(
+            "Modelo del plato saludable · ADA 2026 — adaptado para Colombia",
+            ParagraphStyle("ref_plato", fontName="Helvetica-Oblique", fontSize=7.5,
+                           textColor=GRIS_MED, alignment=TA_CENTER, spaceBefore=3)
+        ))
+        story.append(Spacer(1, 14))
 
     # ── PLAN SEMANAL ───────────────────────────────────────
     story.append(_banner("📅  PLAN SEMANAL DETALLADO", VERDE, ES))
